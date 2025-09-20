@@ -16,7 +16,7 @@ def resource_path(relative_path):
     return os.path.join(base_path, relative_path)
 
 def extract_text_from_multiple_images(image_folder_path, output_box):
-    output_box.delete(1.0, 'end')  # Clear old content
+    output_box.delete(1.0, 'end')  # Xóa dữ liệu cũ trong output box
     extracted_text = ""
     for filename in os.listdir(image_folder_path):
         if filename.lower().endswith(('.png', '.jpg', '.jpeg', '.gif', '.bmp')):
@@ -55,7 +55,7 @@ def choose_file():
     if file_path:
         extract_text_from_one_image(file_path, output_box)
 
-# GUI Setup
+# Cấu hình tkinter
 window = Tk()
 img = PhotoImage(file=resource_path("git-icon.png"))
 window.iconphoto(False, img)
@@ -66,7 +66,7 @@ window.geometry("700x500")
 top_frame = Frame(window)
 top_frame.pack(padx=10, pady=10, fill='x')
 
-# Khung bên trái: chứa ảnh
+# Khung bên trái
 left_frame = Frame(top_frame)
 left_frame.pack(side='right', padx=10)
 
@@ -74,7 +74,7 @@ img_display = PhotoImage(file=resource_path("git.png"))
 image_label = Label(left_frame, image=img_display)
 image_label.pack()
 
-# Khung bên phải: chứa label + button
+# Khung bên phải
 right_frame = Frame(top_frame)
 right_frame.pack(side='left', padx=10, anchor='n')
 
@@ -90,7 +90,7 @@ label2.pack(anchor='w', pady=5)
 button2 = Button(right_frame, text="Select a folder", command=choose_folder, bg="#4CAF50", fg="white")
 button2.pack(anchor='w', pady=5)
 
-# Frame for output box and scrollbar
+# Phần thông tin được xuất ra từ ảnh
 output_frame = Frame(window)
 output_frame.pack(fill=BOTH, expand=True, padx=10, pady=10)
 
