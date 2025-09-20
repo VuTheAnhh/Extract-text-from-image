@@ -33,7 +33,7 @@ exe = EXE(
     a.zipfiles,
     a.datas,
     [],
-    name='ITM_OCR_Extractor',  # Tên file output
+    name='OCR_Extractor',  # Tên file output
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
