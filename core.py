@@ -27,23 +27,23 @@ def extract_text_from_multiple_images(image_folder_path, output_box):
                 extracted_text += f"--- {filename} ---\n{text}\n\n"
                 img.close()
             except Exception as e:
-                output_box.insert('end', f"❌ Lỗi xử lý {filename}: {e}\n")
+                output_box.insert('end', f"Lỗi xử lý {filename}: {e}\n")
     if extracted_text:
-        output_box.insert('end', "✅ Đã xử lý xong.\n\n")
+        output_box.insert('end', "Đã xử lý xong.\n\n")
         output_box.insert('end', extracted_text)
     else:
-        output_box.insert('end', "⚠️ Không có ảnh hợp lệ để xử lý.\n")
+        output_box.insert('end', "Không có ảnh hợp lệ để xử lý.\n")
 
 def extract_text_from_one_image(file_path, output_box):
     output_box.delete(1.0, 'end')
     try:
         img = Image.open(file_path)
         text = pytesseract.image_to_string(img)
-        output_box.insert('end', f"✅ Đã xử lý: {file_path}\n\n")
+        output_box.insert('end', f"Đã xử lý: {file_path}\n\n")
         output_box.insert('end', text)
         img.close()
     except Exception as e:
-        output_box.insert('end', f"❌ Lỗi xử lý ảnh: {e}\n")
+        output_box.insert('end', f"Lỗi xử lý ảnh: {e}\n")
 
 def choose_folder():
     folder = filedialog.askdirectory()
